@@ -5,8 +5,10 @@ import { useEffect, useState } from 'react';
 export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setIsVisible(true);
     
     const handleScroll = () => setScrollY(window.scrollY);
@@ -35,7 +37,7 @@ export default function HeroSection() {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        transform: `translateY(${scrollY * 0.3}px)`
+        transform: mounted ? `translateY(${scrollY * 0.3}px)` : 'translateY(0px)'
       }}
     >
       <div className="absolute inset-0 bg-white/70 backdrop-blur-[2px]"></div>
@@ -43,25 +45,25 @@ export default function HeroSection() {
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className={`text-center lg:text-left space-y-8 transition-all duration-1000 z-20 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            mounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}>
             <div className="space-y-6">
               <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight transition-all duration-1200 delay-200 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                mounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 Effortless Tax.
                 <span className="text-blue-600 block">Accurate Compliance.</span>
               </h1>
               
               <p className={`text-xl sm:text-2xl text-gray-700 max-w-2xl leading-relaxed transition-all duration-1200 delay-400 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                mounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}>
                 Streamline your tax operations with automated compliance, real-time calculations, and transparent reporting across all jurisdictions.
               </p>
             </div>
             
             <div className={`pt-4 transition-all duration-1200 delay-600 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              mounted && isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
               <button 
                 onClick={scrollToCalculator}
@@ -76,7 +78,7 @@ export default function HeroSection() {
           </div>
           
           <div className={`flex justify-center lg:justify-end transition-all duration-1200 delay-800 z-20 ${
-            isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
+            mounted && isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
           }`}>
             <div className="w-full max-w-lg transform hover:scale-105 transition-transform duration-500">
               <img 

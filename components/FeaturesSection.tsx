@@ -115,12 +115,6 @@ export default function FeaturesSection() {
                 <div className={`mt-4 pt-4 border-t border-gray-100 transition-all duration-300 overflow-hidden ${
                   expandedCard === index ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'
                 }`}>
-                  <button className="text-blue-600 hover:text-blue-700 font-semibold transition-all duration-300 transform hover:translate-x-1 whitespace-nowrap cursor-pointer group">
-                    Learn More
-                    <div className="w-4 h-4 inline-flex items-center justify-center ml-1 transition-transform duration-300 group-hover:translate-x-1">
-                      <i className="ri-arrow-right-line"></i>
-                    </div>
-                  </button>
                 </div>
               </div>
             </div>
