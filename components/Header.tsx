@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import SignInModal from './SignInModal';
 import { FC } from "react";
+import Image from 'next/image';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -60,7 +61,13 @@ export default function Header() {
                 onClick={() => scrollToSection('home')}
                 className={`text-2xl font-bold font-['Pacifico'] transition-colors duration-300 cursor-pointer text-gray-900`}
               >
-                logo
+                <Image
+                  src="/images/logo.png"
+                  alt="Logo"
+                  width={160}
+                  height={110}
+                  style={{ marginTop: '12px' }}
+                />
               </button>
             </div>
 

@@ -13,38 +13,31 @@ export default function PricingCalculator() {
   };
 
   const getPlanDetails = (turnover: number) => {
-    if (turnover <= 3000000) {
+    if (turnover <= 5000) {
       return {
         name: 'Starter',
-        rate: 1.2,
-        fee: Math.round(turnover * 0.012),
+        rate: null,
+        fee: 10000,
         isEnterprise: false
       };
-    } else if (turnover <= 10000000) {
+    } else if (turnover > 5000 && turnover <= 10000) {
       return {
         name: 'Pro',
-        rate: 0.7,
-        fee: Math.round(turnover * 0.007),
+        rate: null,
+        fee: 45000,
         isEnterprise: false
       };
-    } else if (turnover <= 30000000) {
+    } else if (turnover > 10000) {
       return {
         name: 'Max',
-        rate: 0.3,
-        fee: Math.round(turnover * 0.003),
-        isEnterprise: false
-      };
-    } else {
-      return {
-        name: 'Enterprise',
-        rate: 0,
+        rate: null,
         fee: 0,
-        isEnterprise: true
+        isEnterprise: true 
       };
     }
   };
 
-  const planDetails = getPlanDetails(turnover);
+  const planDetails = getPlanDetails(turnover) ?? { name: '', rate: null, fee: 0, isEnterprise: false };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -114,44 +107,42 @@ export default function PricingCalculator() {
 
         <div className="max-w-4xl mx-auto relative z-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className={`space-y-8 transition-all duration-1000 delay-200 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-            }`}>
+            <div className={`space-y-8 transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
               <div>
                 <label className="block text-lg font-semibold text-gray-700 mb-4">
-                  Monthly Turnover (AMD)
+                  Monthly Reciepts
                 </label>
                 <div className="space-y-4">
                   <input
                     type="range"
                     min="0"
-                    max="50000000"
-                    step="100000"
+                    max="11000"
+                    step="100"
                     value={turnover}
                     onChange={(e) => setTurnover(Number(e.target.value))}
                     className="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider transition-all duration-300 hover:h-4"
                     style={{
-                      background: `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${(turnover / 50000000) * 100}%, #E5E7EB ${(turnover / 50000000) * 100}%, #E5E7EB 100%)`
+                      background: `linear-gradient(to right, #3B82F6 0%, #3B82F6 ${(turnover / 11000) * 100}%, #E5E7EB ${(turnover / 11000) * 100}%, #E5E7EB 100%)`
                     }}
                   />
                   <div className="flex justify-between text-sm text-gray-500">
-                    <span>0 AMD</span>
-                    <span>50M AMD</span>
+                    <span>0</span>
+                    <span>10,000+</span>
                   </div>
                 </div>
               </div>
-
               <div className="text-center lg:text-left">
                 <div className="text-3xl font-bold text-blue-600 mb-2 transition-all duration-300">
-                  {formatNumber(turnover)} AMD
+                  {turnover <= 5000
+                    ? '5,000 reciepts'
+                    : turnover > 5000 && turnover <= 10000
+                      ? '5,001-10,000 reciepts'
+                      : '10,000+ reciepts'}
                 </div>
-                <div className="text-gray-600">Selected monthly turnover</div>
+                <div className="text-gray-600">Selected number of reciepts</div>
               </div>
             </div>
-
-            <div className={`bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100 transition-all duration-1000 delay-400 transform hover:scale-105 hover:shadow-xl ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-            }`}>
+            <div className={`bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100 transition-all duration-1000 delay-400 transform hover:scale-105 hover:shadow-xl ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
               <div className="space-y-6">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-gray-900 mb-2 transition-all duration-500">
@@ -159,11 +150,19 @@ export default function PricingCalculator() {
                   </div>
                   {!planDetails.isEnterprise && (
                     <div className="text-lg text-gray-600 transition-all duration-500">
-                      {planDetails.rate}% commission rate
+                      {turnover <= 5000
+                        ? '5,000 reciepts'
+                        : turnover > 5000 && turnover <= 10000
+                          ? '5,001-10,000 reciepts'
+                          : '10,000+ reciepts'}
+                    </div>
+                  )}
+                  {planDetails.isEnterprise && (
+                    <div className="text-lg text-gray-600 transition-all duration-500">
+                      10,000+ reciepts
                     </div>
                   )}
                 </div>
-
                 <div className="border-t border-blue-200 pt-6">
                   {planDetails.isEnterprise ? (
                     <div className="text-center space-y-4">

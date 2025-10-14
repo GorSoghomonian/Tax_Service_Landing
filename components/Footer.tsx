@@ -1,6 +1,7 @@
 
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState, useRef } from 'react';
 
 export default function Footer() {
@@ -46,7 +47,12 @@ export default function Footer() {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}>
             <div className="text-2xl font-bold font-['Pacifico'] text-blue-400 mb-2">
-              logo
+              <Image
+                src="/images/logo.png"
+                alt="Logo"
+                width={180}
+                height={110}
+              />
             </div>
             <p className="text-gray-400 text-sm max-w-xs">
               Streamlining tax operations with automated compliance and intelligent reporting.
